@@ -100,7 +100,7 @@ STALK_rState_t getRightStalkState(float pin0Voltage, float pin1Voltage)
     
     STALK_rState_t state = R_NORMAL;
     
-    switch (pin0State)
+    switch (pin1State)
     {
         case STALK_PIN_LOW:
             state = WIPE_ONCE;
@@ -116,21 +116,21 @@ STALK_rState_t getRightStalkState(float pin0Voltage, float pin1Voltage)
             break;
     }
 
-    switch (pin1State)
-    {
-        case STALK_PIN_MID:
-            state = FLUID;
-        break;
-        case STALK_PIN_MID_HIGH:
-            state = BACK_WIPE;
-        break;
-        case STALK_PIN_LOW:
-            state = BACK_FLUID;
-        break;
-        default:
-            // pin state not defined, don't change the state
-        break;
-    }
+//    switch (pin1State)
+//    {
+//        case STALK_PIN_MID:
+//            state = FLUID;
+//        break;
+//        case STALK_PIN_MID_HIGH:
+//            state = BACK_WIPE;
+//        break;
+//        case STALK_PIN_LOW:
+//            state = BACK_FLUID;
+//        break;
+//        default:
+//            // pin state not defined, don't change the state
+//        break;
+//    }
 
     return state;
 }
