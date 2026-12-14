@@ -131,6 +131,18 @@ void app_main(void)
                 newStalkLeftState = getLeftStalkState(ADC_Voltage[ADC_STALK_L1], ADC_Voltage[ADC_STALK_L2], ADC_Voltage[ADC_STALK_L3]);
                 newStalkRightState = getRightStalkState(ADC_Voltage[ADC_STALK_R1], ADC_Voltage[ADC_STALK_R2]);
                 newGearSelectorState = getGearSelectorState(ADC_Voltage[ADC_GEAR]);
+                switch(newStalkRightState)
+                {
+                case WIPE_ONCE:
+					newGearSelectorState = GearSelector_P;
+				break;
+                case WIPE_INTERVAL:
+                		newGearSelectorState = GearSelector_D;
+				break;
+                case WIPE_LOW:
+                		newGearSelectorState = GearSelector_R;
+                	break;
+                }
                 newLightSelectorState = getLightSelectorState(ADC_Voltage[ADC_LIGHT]);
             }
         }
